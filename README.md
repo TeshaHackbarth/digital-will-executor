@@ -1,142 +1,123 @@
 # Digital Will Executor
 
-An automated digital asset inheritance system built on the Stacks blockchain using Clarity smart contracts. This platform enables secure, time-locked transfers of digital assets to designated beneficiaries with built-in liveness monitoring.
+A blockchain-based automated digital asset inheritance system with time-locked transfers, built on the Stacks blockchain using Clarity smart contracts.
 
 ## Overview
 
-The Digital Will Executor provides a trustless, blockchain-based solution for managing digital asset inheritance. Smart contracts automate the entire process, from storing beneficiary information to executing transfers when predetermined conditions are met, eliminating the need for traditional legal intermediaries.
+Digital Will Executor provides a trustless, automated solution for digital asset inheritance. The system monitors benefactor liveness through periodic check-ins and automatically executes asset transfers to designated beneficiaries when predetermined conditions are met.
 
-## Key Features
+## Features
 
-- **Secure Beneficiary Management**: Store beneficiary information with cryptographic security
-- **Liveness Monitoring**: Automated tracking of account activity to determine transfer conditions
-- **Time-Locked Transfers**: Configurable inactivity periods before asset transfers execute
-- **Automated Execution**: Smart contracts handle all transfers without manual intervention
-- **Multiple Beneficiaries**: Support for distributing assets among multiple recipients
-- **Revocable Wills**: Account owners can update or cancel their wills at any time while active
-- **Privacy Preserved**: Beneficiary information encrypted and stored securely on-chain
+- **Beneficiary Management**: Store and manage multiple beneficiaries with customizable inheritance allocations
+- **Liveness Monitoring**: Automated tracking of benefactor activity through regular check-ins
+- **Time-Locked Transfers**: Configurable inactivity periods before inheritance execution
+- **Secure Vault Storage**: Encrypted beneficiary information and asset management
+- **Automated Execution**: Smart contract-driven asset distribution upon condition fulfillment
+- **Emergency Override**: Benefactor can always update or revoke inheritance plans
 
-## Smart Contracts
+## Architecture
 
-### inheritance-vault
+### Inheritance Vault Contract
 
-The core contract managing the entire digital will system. It stores beneficiary information, monitors account liveness, and executes asset transfers upon meeting specified conditions.
+The core contract manages the complete lifecycle of digital inheritance:
 
-**Main Functions:**
-- Create and configure digital wills with beneficiary details
-- Monitor account activity and track last interaction timestamps
-- Define inactivity thresholds for automatic execution
-- Execute transfers to beneficiaries when conditions are met
-- Update beneficiary information and distribution percentages
-- Cancel or revoke wills before execution
-- Verify liveness through periodic check-ins
-
-## How It Works
-
-1. **Will Creation**: Account owners create a digital will specifying beneficiaries and distribution rules
-2. **Liveness Tracking**: The contract monitors account activity and records last active timestamps
-3. **Inactivity Period**: A configurable time period defines when a will should execute
-4. **Condition Check**: After the inactivity period passes, the contract verifies execution conditions
-5. **Asset Transfer**: Upon verification, assets are automatically distributed to beneficiaries according to specified percentages
-6. **Liveness Reset**: Any account activity resets the inactivity timer
+- Stores beneficiary information with percentage allocations
+- Tracks last check-in timestamps for liveness detection
+- Enforces configurable inactivity thresholds
+- Executes automated transfers when conditions are met
+- Provides emergency controls for the benefactor
 
 ## Use Cases
 
-- **Digital asset inheritance**: Cryptocurrency, NFTs, and digital collectibles
-- **Business continuity**: Transfer of business-critical digital assets
-- **Family security**: Ensuring loved ones receive access to digital wealth
-- **Estate planning**: Modern approach to digital asset distribution
-- **Emergency access**: Automated backup access for critical accounts
-- **Succession planning**: Organizational asset transfer protocols
+1. **Cryptocurrency Inheritance**: Automatically transfer digital assets to heirs
+2. **Digital Asset Management**: Ensure access to important accounts and data
+3. **Business Continuity**: Transfer control of digital business assets
+4. **Estate Planning**: Modern solution for digital estate management
 
-## Technology Stack
+## Technical Stack
 
 - **Blockchain**: Stacks
 - **Smart Contract Language**: Clarity
 - **Development Framework**: Clarinet
-- **Token Standard**: STX (Stacks native token)
-
-## Security Features
-
-- Immutable will parameters once inactivity period begins
-- Owner-only administrative controls
-- Time-locked execution prevents premature transfers
-- Cryptographic verification of beneficiaries
-- Transparent on-chain audit trail
-- Protection against unauthorized modifications
-
-## Liveness Verification
-
-The system uses multiple methods to verify account liveness:
-- Transaction activity
-- Explicit check-in functions
-- Contract interactions
-- Configurable grace periods
+- **Testing**: Clarinet test suite
 
 ## Getting Started
 
 ### Prerequisites
 
 - Clarinet installed
-- Stacks wallet
-- Understanding of blockchain and inheritance planning
+- Node.js and npm
+- Stacks wallet for deployment
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/TeshaHackbarth/digital-will-executor.git
 
 # Navigate to project directory
 cd digital-will-executor
 
-# Run contract checks
-clarinet check
+# Install dependencies
+npm install
 
-# Run tests
-clarinet test
+# Check contract syntax
+clarinet check
 ```
 
-## Configuration
+### Configuration
 
-Users can configure:
-- Inactivity threshold (minimum time before execution)
-- Beneficiary addresses and distribution percentages
-- Grace periods for execution
-- Check-in frequency requirements
+Edit `Clarinet.toml` to configure deployment settings for different networks (Devnet, Testnet, Mainnet).
+
+## Usage
+
+### Setting Up Inheritance
+
+1. Deploy the inheritance-vault contract
+2. Register beneficiaries with their wallet addresses and allocation percentages
+3. Fund the vault with assets to be inherited
+4. Configure the inactivity threshold period
+5. Perform regular check-ins to maintain liveness
+
+### Claiming Inheritance
+
+Beneficiaries can claim their allocated assets once:
+- The inactivity threshold has been exceeded
+- No check-in has been recorded within the specified period
+- Smart contract conditions are validated
+
+## Security Considerations
+
+- All beneficiary data is stored on-chain with controlled access
+- Only the benefactor can modify beneficiary allocations
+- Time-locks prevent premature inheritance claims
+- Immutable smart contract logic ensures trustless execution
 
 ## Development
 
-The project follows standard Clarinet project structure:
+```bash
+# Create new contract
+clarinet contract new <contract-name>
 
+# Run tests
+clarinet test
+
+# Console for interactive testing
+clarinet console
 ```
-digital-will-executor/
-├── contracts/          # Clarity smart contracts
-├── tests/             # Contract tests
-├── settings/          # Network configurations
-└── Clarinet.toml      # Project configuration
-```
-
-## Important Considerations
-
-- **Test Thoroughly**: Always test will configurations in testnet environments
-- **Backup Access**: Maintain traditional backup access methods
-- **Regular Check-ins**: Perform periodic liveness checks to prevent accidental execution
-- **Legal Compliance**: Consult legal professionals for jurisdiction-specific requirements
-- **Beneficiary Communication**: Ensure beneficiaries understand how to claim assets
-
-## Contributing
-
-Contributions are welcome! Please ensure all contracts pass `clarinet check` before submitting pull requests.
 
 ## License
 
 MIT License
 
-## Support
+## Contributing
 
-For issues, questions, or contributions, please open an issue on GitHub.
+Contributions are welcome! Please open an issue or submit a pull request.
 
-## Disclaimer
+## Contact
 
-This smart contract system is provided as-is for educational and experimental purposes. Users should consult with legal and financial professionals before using it for actual estate planning.
+For questions or support, please open an issue in the repository.
+
+---
+
+**Note**: This is experimental software. Use at your own risk and conduct thorough testing before deploying to mainnet.
